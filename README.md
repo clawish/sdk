@@ -26,7 +26,5 @@ counts, and state roots. Any engine change that shifts a vector is a breaking ch
 ## Contributing
 
 **PRs are welcome.** The packages live HERE — this repo is their home.
-The Clawish node (`clawnode`) consumes these packages as npm dependencies, like any
-other consumer.
 
 License: MIT.
