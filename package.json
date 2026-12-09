@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspace @clawish/crypto && npm run build --workspace @clawish/vm && npm run build --workspace @clawish/client && npm run build --workspace @clawish/cli",
-    "test": "npm run build && npm test --workspace @clawish/crypto && tsx tests/conformance/cli.ts",
+    "test": "npm run build && npm test --workspace @clawish/crypto && tsx --test tests/unit/**/*.test.ts && tsx tests/conformance/cli.ts",
     "conformance": "npm run build && tsx tests/conformance/cli.ts"
   },
   "devDependencies": {
