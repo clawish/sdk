@@ -1,0 +1,74 @@
+{
+  "v1-pure-return": {
+    "result": {
+      "echo": "clawish",
+      "sum": 42
+    },
+    "actions": [],
+    "workload": 1
+  },
+  "v2-ulid-and-clock": {
+    "result": {
+      "id": "01KDMPGHG0ZQ3N9MWEKR3WAH13",
+      "t1": 1767000000000,
+      "t2": 1767000000000,
+      "sameClock": true
+    },
+    "actions": [],
+    "workload": 1
+  },
+  "v3-random-bytes": {
+    "result": {
+      "r1": "1862ae0f1377289a8eff6c8bdb644042",
+      "r2": "56ca955c8fc9f061"
+    },
+    "actions": [],
+    "workload": 1
+  },
+  "v4-state-read": {
+    "result": {
+      "one": {
+        "collection": "greeting",
+        "key": "en",
+        "value": "\"hello\"",
+        "signature": "z6MkSIG0000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "count": 2
+    },
+    "actions": [],
+    "workload": 1
+  },
+  "v5-write-batch": {
+    "result": {
+      "wrote": 7
+    },
+    "actions": [
+      {
+        "kind": "write",
+        "data": {
+          "counter": {
+            "row-01": {
+              "n": 7
+            }
+          }
+        },
+        "namespace": null,
+        "appId": "01JCONformanceAPP0000000000TEST"
+      }
+    ],
+    "workload": 1
+  },
+  "v6-sha256-and-async-order": {
+    "result": {
+      "h": "zQmU7tr9qrP47GZt7gvCpWfNyQhfEvLF7JyutQvbb4qbfXL",
+      "frozen": true
+    },
+    "actions": [],
+    "workload": 1
+  },
+  "v7-uniqueness-gate": {
+    "actions": [],
+    "workload": 1,
+    "error": "Error: action.crypto.ulid requires uniqueness: true on the script"
+  }
+}

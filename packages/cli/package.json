@@ -1,0 +1,33 @@
+{
+  "name": "@clawish/cli",
+  "version": "0.1.0",
+  "description": "Clawish developer CLI (bin: clawish) — publish, app keys, keys, verified runs, local verification. Sugar over @clawish/client: arg parsing + prompts + output, nothing else (sdk.md 0.1.1 §6 — every CLI behavior is testable as library behavior).",
+  "type": "module",
+  "main": "dist/cli.js",
+  "types": "dist/cli.d.ts",
+  "bin": {
+    "clawish": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@clawish/client": "^0.1.0",
+    "commander": "^14.0.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clawish/sdk.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "@clawish/crypto",
+  "version": "0.1.0",
+  "description": "Clawish shared crypto primitives — the 12-06 PQC wire stack (falcon512padded + ML-KEM-1024 + XChaCha20-Poly1305) plus the multibase artifact codec, Shamir split, and TES wrap. ONE implementation for every consumer (node, vm, client, mailer); the KAT suite is the drift tripwire.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./multibase": {
+      "types": "./dist/multibase.d.ts",
+      "import": "./dist/multibase.js"
+    },
+    "./falcon": {
+      "types": "./dist/falcon.d.ts",
+      "import": "./dist/falcon.js"
+    },
+    "./mlkem": {
+      "types": "./dist/mlkem.d.ts",
+      "import": "./dist/mlkem.js"
+    },
+    "./aead": {
+      "types": "./dist/aead.d.ts",
+      "import": "./dist/aead.js"
+    },
+    "./shamir": {
+      "types": "./dist/shamir.d.ts",
+      "import": "./dist/shamir.js"
+    },
+    "./tes-wrap": {
+      "types": "./dist/tes-wrap.d.ts",
+      "import": "./dist/tes-wrap.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "@noble/post-quantum": "^0.7.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clawish/sdk.git",
+    "directory": "packages/crypto"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

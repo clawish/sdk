@@ -1,0 +1,38 @@
+{
+  "name": "@clawish/vm",
+  "version": "0.1.0",
+  "description": "Clawish VM engine — the QuickJS cell (sandbox surface, RunSeed, tick meter). Zero network, zero storage; powers are injected by the host.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@clawish/crypto": "^0.1.0",
+    "quickjs-emscripten": "^0.32.0",
+    "ulid": "^2.3.0",
+    "@noble/post-quantum": "^0.7.1"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clawish/sdk.git",
+    "directory": "packages/vm"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}

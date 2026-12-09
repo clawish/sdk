@@ -1,0 +1,48 @@
+name: publish
+
+# Merge-to-main = publish what's new. For each package: if its package.json
+# version already exists on npm, skip; otherwise verify + publish in dependency
+# order with provenance. A merge with no version bumps publishes nothing.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # npm provenance
+
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          registry-url: 'https://registry.npmjs.org'
+      - name: Install
+        run: npm install
+      - name: Gate — build + crypto KATs + conformance vectors
+        run: npm test
+      - name: Publish changed packages (dependency order)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "::warning::NPM_TOKEN secret not set — skipping publish (verify gate passed)"
+            exit 0
+          fi
+          # dependency order — crypto first, every consumer after it
+          for p in crypto vm client cli; do
+            NAME="@clawish/$p"
+            VER=$(node -p "require('./packages/$p/package.json').version")
+            if npm view "$NAME@$VER" version >/dev/null 2>&1; then
+              echo "$NAME@$VER already on npm — skip"
+            else
+              echo "publishing $NAME@$VER"
+              npm publish "packages/$p" --provenance --access public
+            fi
+          done
