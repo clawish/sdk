@@ -29,17 +29,4 @@ counts, and state roots. Any engine change that shifts a vector is a breaking ch
 The Clawish node (`clawnode`) consumes these packages as npm dependencies, like any
 other consumer.
 
-How development works:
-
-1. **Branches:** `develop` is where development integrates; `main` is the release
-   branch — merging `develop` → `main` is what triggers a publish.
-2. Branch → PR. Every PR runs the full gate: build, the crypto KATs (falcon512padded +
-   ML-KEM-1024 + XChaCha20-Poly1305 known-answer tests), and the conformance vectors.
-   A change that shifts a vector is a breaking change — say so in the PR.
-3. Bump the version of every package you changed (semver — pre-1.0, breaking = minor).
-4. **Merge to main publishes automatically**: the publish job re-verifies everything,
-   then publishes exactly the packages whose version is new on npm — in dependency
-   order (crypto → vm → client → cli) — with npm provenance attached. Merge a PR with
-   no version bumps and nothing publishes (pure-refactor merges are safe).
-
 License: MIT.
