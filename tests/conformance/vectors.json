@@ -1,0 +1,62 @@
+{
+  "comment": "SDK conformance vectors (sdk.md 0.1.1 §4) — the determinism gate. Each vector: fixed (code, input, kvData, seed, config) → exact EngineRunResult (result, actions, workload ticks). Goldens baked from VM_VERSION 1 (@clawish/vm 0.1.0 — package version reset 11-20, VM_VERSION unchanged); replayed cross-process by every consumer in CI. Regenerate ONLY with UPDATE_GOLDENS=1 and a review of the diff (an unintended golden change = engine skew).",
+  "vm_version": 1,
+  "seed": {
+    "runTime": 1767000000000,
+    "entropy": "3f2a1c9e7b4d5f6081927364a5b6c7d8e9f0a1b2c3d4e5f60718293a4b5c6d7e"
+  },
+  "vectors": [
+    {
+      "id": "v1-pure-return",
+      "code": "export async function process(input) {\n  return { echo: input.name, sum: input.a + input.b };\n}",
+      "input": { "name": "clawish", "a": 40, "b": 2 },
+      "kvData": [],
+      "script": { "appId": "01JCONformanceAPP0000000000TEST", "capabilities": [], "uniqueness": false }
+    },
+    {
+      "id": "v2-ulid-and-clock",
+      "code": "export async function process(input) {\n  const t1 = action.time.now();\n  const id = action.crypto.ulid();\n  const t2 = action.time.now();\n  return { id, t1, t2, sameClock: t1 === t2 };\n}",
+      "input": {},
+      "kvData": [],
+      "script": { "appId": "01JCONformanceAPP0000000000TEST", "capabilities": ["random"], "uniqueness": true }
+    },
+    {
+      "id": "v3-random-bytes",
+      "code": "export async function process(input) {\n  const r1 = action.crypto.random(16);\n  const r2 = action.crypto.random(8);\n  return { r1, r2 };\n}",
+      "input": {},
+      "kvData": [],
+      "script": { "appId": "01JCONformanceAPP0000000000TEST", "capabilities": ["random"], "uniqueness": true }
+    },
+    {
+      "id": "v4-state-read",
+      "code": "export async function process(input) {\n  const one = action.state.get('greeting', 'en');\n  const all = action.state.list('greeting');\n  return { one, count: all.length };\n}",
+      "input": {},
+      "kvData": [
+        { "collection": "greeting", "key": "en", "value": "\"hello\"", "signature": "z6MkSIG0000000000000000000000000000000000000000000000000000000000000000000000000" },
+        { "collection": "greeting", "key": "zh", "value": "\"你好\"", "signature": "z6MkSIG0000000000000000000000000000000000000000000000000000000000000000000000000" }
+      ],
+      "script": { "appId": "01JCONformanceAPP0000000000TEST", "capabilities": [], "uniqueness": false }
+    },
+    {
+      "id": "v5-write-batch",
+      "code": "export async function process(input) {\n  action.write({ counter: { [input.rowId]: { n: input.n } } });\n  return { wrote: input.n };\n}",
+      "input": { "rowId": "row-01", "n": 7 },
+      "kvData": [],
+      "script": { "appId": "01JCONformanceAPP0000000000TEST", "capabilities": [], "uniqueness": false }
+    },
+    {
+      "id": "v6-sha256-and-async-order",
+      "code": "export async function process(input) {\n  const before = action.time.now();\n  const h = action.crypto.sha256('clawish-conformance');\n  await action.crypto.verify('z6MkSIG', 'msg', 'z6MkPUB');\n  const after = action.time.now();\n  return { h, frozen: before === after };\n}",
+      "input": {},
+      "kvData": [],
+      "script": { "appId": "01JCONformanceAPP0000000000TEST", "capabilities": [], "uniqueness": false }
+    },
+    {
+      "id": "v7-uniqueness-gate",
+      "code": "export async function process(input) {\n  return { id: action.crypto.ulid() };\n}",
+      "input": {},
+      "kvData": [],
+      "script": { "appId": "01JCONformanceAPP0000000000TEST", "capabilities": ["random"], "uniqueness": false }
+    }
+  ]
+}
