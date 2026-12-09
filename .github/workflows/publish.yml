@@ -43,6 +43,6 @@ jobs:
               echo "$NAME@$VER already on npm — skip"
             else
               echo "publishing $NAME@$VER"
-              npm publish "packages/$p" --provenance --access public
+              npm publish "./packages/$p" --provenance --access public
             fi
           done
