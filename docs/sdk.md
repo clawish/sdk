@@ -2,9 +2,10 @@
 
 | | |
 |---|---|
+| **Version:** | 0.1.0 |
 | **Updated:** | December 10, 2026 |
 
-Revision history lives in this repository's git log; the date above marks the latest revision. Package versions are independent (§2.1).
+Package versions are independent of this spec's version (§2.1). With every release, the body of this document is kept fresh — current and free of superseded material; the history log below records revisions.
 
 ## 1. What the SDK Is
 
@@ -136,3 +137,9 @@ clawish app key add|revoke|list         # app key rotation
 - **Local-run-as-claim with committee countersign** — an RPC where a locally computed result is submitted as a claim and the committee re-executes to countersign or refute. No mechanism specified here; a future package when needed.
 - **Browser/WASM client build.**
 - **Light node semantics** — owned by the node-type design. The SDK is its prerequisite, not its definition.
+
+## 8. History
+
+| Version | Date | Summary |
+|---------|------|---------|
+| 0.1.0 | December 10, 2026 | First release of the spec in this repository — versioned with the four packages it governs (`docs/sdk.md`), rewritten in plain language as self-contained documentation. Older revision records live in the git history of this file |
