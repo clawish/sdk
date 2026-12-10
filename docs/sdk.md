@@ -2,10 +2,9 @@
 
 | | |
 |---|---|
-| **Version:** | 0.2.0 |
 | **Updated:** | December 10, 2026 |
 
-This spec's version is independent of the package versions; packages release through repo merges (§2.1).
+Revision history lives in this repository's git log; the date above marks the latest revision. Package versions are independent (§2.1).
 
 ## 1. What the SDK Is
 
@@ -51,6 +50,7 @@ clawnode-dev/                # the node (private repo) — consumes @clawish/* f
 - The boundary is compiler-enforced: no deep imports across the line (`@clawish/vm` may not import node internals, and vice versa). Dependency direction **`@clawish/cli → @clawish/client` only — the client never imports the CLI**. The same CI check enforces both.
 - **Crypto dependency direction: `vm → crypto`, `client → crypto`; the node consumes the package through re-export shims.** The KAT suite (canonical in `packages/crypto/test/`) is the drift tripwire: outputs must re-derive byte-identically or the suite fails.
 - `@clawish/client` ships an `exports` map with a lightweight subpath (`/rpc`) so read-only consumers (website, bots) import the RPC layer without pulling the embedded VM into their bundles.
+- **Storage is out of scope.** The SDK performs no storage operations of its own; the ledger's row storage and the snapshot store are node architecture, specified in the network specs.
 
 ### 2.1 Repo Home
 
