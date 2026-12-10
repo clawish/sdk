@@ -23,10 +23,14 @@ A VM run is a pure function of (package, inputs, seed, VM_VERSION). `tests/confo
 holds the shared deterministic vector suite — fixed inputs → exact output bytes, tick
 counts, and state roots. Any engine change that shifts a vector is a breaking change.
 
-## Specification
+## Specifications
 
-The SDK contract lives in [`docs/sdk.md`](docs/sdk.md) — package boundaries, the host
-interface, conformance vectors, and the verification ladder, versioned with the code.
+| Doc | Covers |
+|-----|--------|
+| [`docs/sdk.md`](docs/sdk.md) | the SDK contract — packages, boundary, host interface, conformance vectors, local execution and trust, publish flow |
+| [`docs/crypto.md`](docs/crypto.md) | `@clawish/crypto` — algorithms, artifact encoding (multiformats), statement tags, the KAT suite |
+| [`docs/vm.md`](docs/vm.md) | `@clawish/vm` — the engine: determinism, the cell, VM_VERSION, the `action.*` surface, the host seam |
+| [`docs/cli.md`](docs/cli.md) | `@clawish/cli` — commands, key handling, exit codes, the wrapper rule |
 
 ## Contributing
 

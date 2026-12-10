@@ -12,10 +12,10 @@ Four npm packages in this repo. **The libraries define behavior; the CLI is a co
 
 | Package | What it is |
 |---------|-----------|
-| `@clawish/crypto` | Shared primitives: falcon512padded signatures, ML-KEM-1024 key encapsulation, XChaCha20-Poly1305 encryption, the multibase artifact codec, Shamir secret splitting, and TES key wrapping. Pure deterministic computation — it never touches the network. A canonical known-answer-test (KAT) suite inside pins the exact bytes every consumer must produce |
-| `@clawish/vm` | The QuickJS cell engine: a sandboxed script surface (`action.*`), run seeds, a tick meter, and the conformance-vector runner. It performs no network or storage operations of its own — everything it can do is provided by the host embedding it |
+| `@clawish/crypto` | Shared primitives: falcon512padded signatures, ML-KEM-1024 key encapsulation, XChaCha20-Poly1305 encryption, the multibase artifact codec, Shamir secret splitting, and TES key wrapping. Pure deterministic computation — it never touches the network. A canonical known-answer-test (KAT) suite inside pins the exact bytes every consumer must produce. Spec: [crypto.md](crypto.md) |
+| `@clawish/vm` | The QuickJS cell engine: a sandboxed script surface (`action.*`), run seeds, a tick meter, and the conformance-vector runner. It performs no network or storage operations of its own — everything it can do is provided by the host embedding it. Spec: [vm.md](vm.md) |
 | `@clawish/client` | Keys and signing (built on `@clawish/crypto`, no crypto of its own), package verification against the ledger, an RPC client, an embedded `@clawish/vm` for local dry-run and verify, and publish + app-key flows as library functions (§5.1). No command-line binary |
-| `@clawish/cli` | The developer CLI (`clawish` bin): argument parsing, prompts, output, exit codes. Imports `@clawish/client` and nothing else (§6) |
+| `@clawish/cli` | The developer CLI (`clawish` bin): argument parsing, prompts, output, exit codes. Imports `@clawish/client` and nothing else (§6). Spec: [cli.md](cli.md) |
 
 The node (`@clawish/clawnode`) embeds `@clawish/vm` like any other host. A future light node consumes the SDK the same way — it is an SDK **consumer**, not an SDK feature.
 
@@ -63,7 +63,7 @@ clawnode-dev/                # the node (private repo) — consumes @clawish/* f
 
 ## 3. Host Interface — the engine is capability-blind
 
-The `@clawish/vm` engine never fetches, signs, writes, or reaches out on its own. Every capability is injected through the host interface; the host decides what exists. Engine semantics, metering, and the VM_VERSION bump rule stay authoritative in the network's engine spec; this spec owns packaging and hosting only.
+The `@clawish/vm` engine never fetches, signs, writes, or reaches out on its own. Every capability is injected through the host interface; the host decides what exists. Engine semantics, metering, and the VM_VERSION bump rule are specified in [vm.md](vm.md); this spec owns packaging and hosting.
 
 | Host | What it injects |
 |------|----------------|
