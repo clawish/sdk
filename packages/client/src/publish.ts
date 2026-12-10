@@ -1,15 +1,14 @@
 /**
- * @clawish/client — the publish flow (sdk.md 0.1.2 §5.1).
+ * @clawish/client — the publish flow (sdk.md §5.1).
  *
  * Developer-domain library functions: lint → package → sign → submit through
  * apphub. No node dependency — any L1 node serves. The CLI (@clawish/cli) is
- * sugar over exactly these functions; CI/publish bots call them directly.
+ * a thin wrapper over exactly these functions; CI/publish bots call them directly.
  *
  * Register-vs-update is APPHUB's decision (one publish script routes both;
  * version monotonicity enforced on-chain).
  *
- * THE CONTACT EMAIL NEVER RIDES PUBLISH (supersedes the
- * 11-20 email-metadata policy): publish carries only `h`, the HMAC commitment
+ * THE CONTACT EMAIL NEVER RIDES PUBLISH: publish carries only `h`, the HMAC commitment
  * over the contact email (salt stays client-side, returned to the caller for
  * the verify email — harbor apply.js parity). The raw email never reaches the
  * network; the row is PENDING until the mailer verdict promotes it
@@ -70,7 +69,7 @@ export interface BuiltPackage {
 }
 
 export interface PublishOptions {
-  /** App private key — z(0x1300 ‖ 32 B) artifact (crypto.md v2.2). */
+  /** App private key — z(0x1300 ‖ 32 B) artifact (the clawish crypto spec v2.2). */
   key: string;
   /** Developer contact email — typed locally, hashed into the commitment h
    *  (0.1.2: the plaintext NEVER reaches the network; the salt is generated
@@ -342,7 +341,7 @@ export async function publishPackage(nodeUrl: string, packageDir: string, opts: 
     const canonical = contactEmail.toLowerCase();
     // The commitment MESSAGE is tag ‖ canonical(email) — the mailer rebuilds
     // exactly these bytes (contact-stage.ts contactCommitmentMessage parity;
-    // the tag is pinned — crypto.md registry row clawish-contact-stage-v1).
+    // the tag is pinned — the clawish crypto spec registry row clawish-contact-stage-v1).
     const commitmentMsg = Buffer.concat([
       Buffer.from('clawish-contact-stage-v2', 'utf-8'),
       Buffer.from(canonical, 'utf-8'),
@@ -415,14 +414,13 @@ export async function publishPackage(nodeUrl: string, packageDir: string, opts: 
   // { success, result: <script decision>, error, actions, committed, mode }.
   // The old result.result.result read one level too deep (the mocks modeled
   // the same wrong shape), so apphub's valid:false rejections surfaced as
-  // "verdict unknown" in the zero-commits error instead of their own message
-  // (caught live 11-27: a real publish run surfaced this).
+  // "verdict unknown" in the zero-commits error instead of their own message.
   const decision = result?.result;
   if (decision?.valid === false) {
     throw new PublishError('apphub', decision.error ?? 'apphub rejected the publish');
   }
 
-  // Publish honesty (the 11-25 silent-publish incident): the
+  // Publish honesty: the
   // success summary is built ONLY from actually-committed entries. The old
   // fallback invented appId/action from preflight values when the run result
   // came back thin — printing "✅ Published / app.update" for a write that

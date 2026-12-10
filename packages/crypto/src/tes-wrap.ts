@@ -1,13 +1,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// TES wrap records — the key-material plane (tes.md §3.1, 12-06 PQC wire
-// stack). ONE implementation, TWO producers (the byte-compat rule):
-//   • the genesis bootstrap (Birth v2 §5 — the operator provisions their own
+// TES wrap records — the key-material plane (the TES spec §3.1).
+// ONE implementation, TWO producers (the byte-compat rule):
+//   • the genesis bootstrap (the operator provisions their own
 //     contact, solo k=1/t=1 self-wrap)
 //   • the runtime encryptor (apps sealing fields via @clawish/vm)
 // and ONE consumer: the TES door (C4 — t members unwrap shares, the requester
 // reconstructs in memory).
 //
-// Shape (tes.md §3.1):
+// Shape (the clawish TES spec §3.1):
 //   wrap record = {
 //     row_ref: {namespace, collection, key}   // the encrypted data row
 //     key_version                              // the epoch the key was minted under
@@ -22,7 +22,7 @@
 //     encryptor_signature                      // z(falcon-sig) — attribution
 //   }
 //
-// Invariants (tes.md):
+// Invariants (the clawish TES spec):
 //   • the content key is never STORED unwrapped and never TRANSMITTED
 //     unwrapped — split at encryption, wrapped per member, zeroized locally
 //   • one content key per (row_ref, key_version); re-encrypt = new
@@ -139,7 +139,7 @@ export interface WrapMember {
   tesKemPkZ: string;
 }
 
-/** Build a wrap record for one content key (tes.md §3.1). Splits the key
+/** Build a wrap record for one content key (the clawish TES spec §3.1). Splits the key
  *  t-of-k, ML-KEM-wraps each share, hash-commits each piece, signs. The
  *  content key exists ONLY as an argument here — the caller zeroizes it after
  *  use; this module never retains it. */
@@ -185,8 +185,7 @@ export function buildWrapRecord(
     }
     const { cipherText, sharedSecret } = mlkemEncapsulate(pkBytes);
     // share-encryption key: HKDF(ss, salt = the KEM ct, info = TES_WRAP_INFO)
-    // noble hkdf (RFC 5869, SHA-256) — byte-identical to node:crypto hkdfSync
-    // (equivalence PoC'd 12-09 during the @clawish/crypto extraction).
+    // noble hkdf (RFC 5869, SHA-256) — byte-identical to node:crypto hkdfSync.
     const shareKey = hkdf(sha256, sharedSecret, cipherText, utf8(TES_WRAP_INFO), AEAD_KEY_LENGTH);
     const salt = randomBytes(16);
     // The FULL AEAD body ships as one self-framing blob — decryptField parses

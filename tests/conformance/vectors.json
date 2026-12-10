@@ -1,5 +1,5 @@
 {
-  "comment": "SDK conformance vectors (sdk.md 0.1.1 §4) — the determinism gate. Each vector: fixed (code, input, kvData, seed, config) → exact EngineRunResult (result, actions, workload ticks). Goldens baked from VM_VERSION 1 (@clawish/vm 0.1.0 — package version reset 11-20, VM_VERSION unchanged); replayed cross-process by every consumer in CI. Regenerate ONLY with UPDATE_GOLDENS=1 and a review of the diff (an unintended golden change = engine skew).",
+  "comment": "SDK conformance vectors (sdk.md §4) — the determinism gate. Each vector: fixed (code, input, kvData, seed, config) → exact EngineRunResult (result, actions, workload ticks). Goldens baked from VM_VERSION 1 (@clawish/vm 0.1.0, VM_VERSION 1); replayed cross-process by every consumer in CI. Regenerate ONLY with UPDATE_GOLDENS=1 and a review of the diff (an unintended golden change = engine skew).",
   "vm_version": 1,
   "seed": {
     "runTime": 1767000000000,

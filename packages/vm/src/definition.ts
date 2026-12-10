@@ -135,7 +135,7 @@ export interface AppSchema extends FieldGroups {
   modelVersion?: number;
 }
 
-/** Protocol ceiling for cache row lifetimes (spec 11-30): 30 days —
+/** Protocol ceiling for cache row lifetimes: 30 days —
  *  a safety net against runaway TTLs, not a target; scripts keep per-write
  *  lifetime. A schema `ttl_ceiling` (cache collections) may tighten it. */
 export const CACHE_TTL_CEILING_MAX_MS = 30 * 24 * 60 * 60 * 1000;
@@ -157,7 +157,7 @@ export interface CollectionView {
   primary: string;
   /** Cache collections only: the declared max row lifetime (ms) — the
    *  schema-level ceiling the write path clamps per-write lifetimes to
-   *  (protocol cap 30 d; a safety net, not a target — spec 11-30). */
+   *  (protocol cap 30 d; a safety net, not a target). */
   ttlCeiling?: number;
 }
 
@@ -273,7 +273,7 @@ function validateStoreFields(store: StoreKind, cname: string, fields: Record<str
   let primaryCount = 0;
   let primaryName = '';
   let primaryType = '';
-  // Reserved collection-level key (cache store only, spec 11-30): `ttl_ceiling`
+  // Reserved collection-level key (cache store only): `ttl_ceiling`
   // declares the collection's max row lifetime (ms). Validated here (publish
   // preflight), surfaced on the CollectionView, enforced by the write path —
   // per-write lifetime stays the script's choice; the ceiling is the safety net.
@@ -663,7 +663,7 @@ function validateField(name: string, value: unknown, f: FieldSchema, store?: Sto
     }
     case 'encoded': {
       // Self-describing artifact (v0.1.30): z + multicodec varint + family body.
-      // The codec's FAMILY (crypto.md §Artifact Encoding registry, mirrored in
+      // The codec's FAMILY (the clawish crypto spec §Artifact Encoding registry, mirrored in
       // CODEC_FAMILIES) drives the grammar — closed registry, unknown codec is a
       // fail-closed reject. maxLength, when declared, is the WIRE string bound.
       if (typeof value !== 'string') {
@@ -693,7 +693,7 @@ function validateField(name: string, value: unknown, f: FieldSchema, store?: Sto
           }
         } else if (family === 'encryption') {
           // shape-only — content-blind: non-empty body is all the gate sees;
-          // the format's own spec (e.g. tes.md §3) governs the deep shape at
+          // the format's own spec (e.g. the clawish TES spec §3) governs the deep shape at
           // its own door. Placement + primary/unique are family policy:
           if (store && store !== 'ledger' && store !== 'durable') {
             throw new Error(`encryption-family artifact in the ${store} store (ledger/durable only — the committee could never serve a decrypt against it)`);
@@ -766,7 +766,7 @@ export interface AppDefinition {
   /** TES access policy (Smart App Spec §2.7, v2.7.1 — Path A declared grants):
    *  dotted `store.collection.field` path → app ids allowed to request decrypt
    *  of that encrypted field. Field-level only; the pin is a CEILING (user
-   *  statements rejected on pinned fields — tes.md §6). Absent key = the field
+   *  statements rejected on pinned fields — the clawish TES spec §6). Absent key = the field
    *  is user-request-only; `[]` = sealed-forever. The id "self" resolves to the
    *  owning app's own app_id AT CHECK TIME (the door knows the owning app — the
    *  id is minted after the manifest is authored). */
@@ -810,8 +810,7 @@ export interface ScriptDeclaration {
    *  `request` capability. Validated deterministically at call time in the sandbox
    *  and re-checked at dispatch (node.md §F20 — defense in depth). */
   allowedUrls?: string[];
-  /** Execution class (smart-app 2.9.0, peers.md §3.2 — the 10-20 23:47
-   *  ruling): 'delegated' (default) = the standard task-plane dual
+  /** Execution class (smart-app 2.9.0): 'delegated' (default) = the standard task-plane dual
    *  execution; 'direct' = runs in the CALLER's own VM solo, every emitted
    *  artifact caller-signed and fully verifiable from (caller signature +
    *  committed chain state) alone — the verifiability rule that makes

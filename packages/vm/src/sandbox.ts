@@ -271,7 +271,7 @@ export function buildActionApi(
     crypto: {
       /**
        * SHA-256 hash of input data.
-       * Returns the MULTIHASH multibase z form (zQm… — crypto.md §Artifact
+       * Returns the MULTIHASH multibase z form (zQm… — the clawish crypto spec §Artifact
        * Encoding v2): z(base58btc(0x12 ‖ 0x20 ‖ 32-byte digest)). The one
        * hash form stored or exchanged anywhere.
        */
@@ -366,7 +366,7 @@ export function buildActionApi(
 
       /**
        * Decode a multibase `z…` artifact (multicodec prefix + raw bytes —
-       * crypto.md §Artifact Encoding v2). Pure deterministic decode, no I/O —
+       * the clawish crypto spec §Artifact Encoding v2). Pure deterministic decode, no I/O —
        * format checks in app scripts (harbor apply/key: rows whose key family
        * prescribes a possession proof carry pop; node.md F3/2.4.0). The PAIRING
        * verify of a
@@ -381,7 +381,7 @@ export function buildActionApi(
        * prefix). For codec-less byte-length checks. For self-describing
        * artifacts use decodeArtifact: signatures carried as schema values
        * (the harbor `pop`) are artifact-form z(sig-codec ‖ bytes) per
-       * crypto.md v2.1; protocol-flight signatures stay raw, typed by their
+       * the clawish crypto spec v2.1; protocol-flight signatures stay raw, typed by their
        * verification key. Pure deterministic decode, no I/O; throws on
        * malformed input (deterministic error — same input, same throw, on
        * every executor + replay).

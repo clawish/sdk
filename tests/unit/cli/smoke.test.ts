@@ -1,7 +1,7 @@
 /**
- * @clawish/cli smoke tests (sdk.md 0.1.1 §6) — spawn the bin, assert exit
+ * @clawish/cli smoke tests (sdk.md §6) — spawn the bin, assert exit
  * codes + output shapes. No network: RPC-touching commands are covered at
- * the library layer (tests/unit/client/*); here we pin the sugar contract:
+ * the library layer (tests/unit/client/*); here we pin the CLI contract:
  * the bin exists, help renders, validation failures exit 1, local-only
  * commands work offline.
  */
@@ -28,13 +28,13 @@ function run(args: string[], env: Record<string, string> = {}): { status: number
   }
 }
 
-test('clawish --help renders the developer surface (sdk.md 0.1.1 §6)', () => {
+test('clawish --help renders the developer surface (sdk.md §6)', () => {
   const { status, stdout } = run(['--help']);
   assert.equal(status, 0);
   for (const verb of ['publish', 'key', 'health', 'task', 'run', 'verify', 'dry-run', 'app']) {
     assert.ok(stdout.includes(verb), `help must list ${verb}`);
   }
-  assert.ok(stdout.includes('sdk.md 0.1.1'));
+  assert.ok(stdout.includes('sdk.md'));
 });
 
 test('clawish --version reports 0.1.0', () => {
@@ -62,7 +62,7 @@ test('missing key exits 1 with a clear error (never a stack trace)', () => {
   const { status, stderr } = run(['key', 'publickey'], { CLAWISH_CLIENT_KEY: '' });
   assert.equal(status, 1);
   assert.ok(stderr.includes('private key required'));
-  assert.ok(!stderr.includes('at '), 'no stack traces on the sugar surface');
+  assert.ok(!stderr.includes('at '), 'no stack traces on the CLI surface');
 });
 
 test('publish without --path exits 1 (validation)', () => {
@@ -104,7 +104,7 @@ test('clawish test fails a broken script (exit 1, named failure)', () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-// ── key material vs key file auto-detection (Allan 11-23: pass the path, not $(cat …)) ──
+// ── key material vs key file auto-detection ──
 
 test('--key accepts a PATH to a key file (reads + trims; ~ expands)', async () => {
   const { publicKeyFromPrivate } = await import('@clawish/client');

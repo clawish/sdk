@@ -1,7 +1,7 @@
 {
   "name": "@clawish/client",
   "version": "0.1.0",
-  "description": "Clawish client SDK — keys, signing, RPC, package verification, publish/app-key flows, and the embedded @clawish/vm engine for local dry-run/verify. Library is the contract; the CLI (@clawish/cli, bin `clawish`) is a separate sugar package — SDK packages don't ship bins (sdk.md 0.1.1).",
+  "description": "Clawish client SDK — keys, signing, RPC, package verification, publish/app-key flows, and the embedded @clawish/vm engine for local dry-run/verify. The library defines behavior; the CLI (@clawish/cli, bin `clawish`) is a separate convenience package — SDK packages don't ship bins.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

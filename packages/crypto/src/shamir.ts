@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Integer Shamir secret sharing — the TES threshold primitive (crypto.md §KEM,
-// tes.md §3.1; 12-06 PQC wire stack).
+// Integer Shamir secret sharing — the TES threshold primitive (the clawish
+// crypto + TES specs).
 //
 // The polynomial math is family-agnostic: shares live over the integers mod a
 // 256-bit prime, no pairing field, no elliptic-curve semantics. The prime is

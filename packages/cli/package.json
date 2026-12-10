@@ -1,7 +1,7 @@
 {
   "name": "@clawish/cli",
   "version": "0.1.0",
-  "description": "Clawish developer CLI (bin: clawish) — publish, app keys, keys, verified runs, local verification. Sugar over @clawish/client: arg parsing + prompts + output, nothing else (sdk.md 0.1.1 §6 — every CLI behavior is testable as library behavior).",
+  "description": "Clawish developer CLI (bin: clawish) — publish, app keys, keys, verified runs, local verification. Sugar over @clawish/client: arg parsing + prompts + output, nothing else (sdk.md §6 — every CLI behavior is testable as library behavior).",
   "type": "module",
   "main": "dist/cli.js",
   "types": "dist/cli.d.ts",

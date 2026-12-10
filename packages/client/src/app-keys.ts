@@ -1,5 +1,5 @@
 /**
- * @clawish/client — app key management (sdk.md 0.1.1 §5.1).
+ * @clawish/client — app key management (sdk.md §5.1).
  *
  * Thin library wrappers over apphub's key.js VM script (action:
  * add | revoke | recover) plus the read path (ledger.query on the keys

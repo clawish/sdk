@@ -27,7 +27,7 @@ export function canonicalInputHash(input: unknown): string {
   return sha256(JSON.stringify(input ?? null));
 }
 
-/** Executor-set hash (⑨ — crypto.md `clawish-exec-receipt-v1`): SHA-256 (zQm)
+/** Executor-set hash (⑨ — the clawish crypto spec `clawish-exec-receipt-v1`): SHA-256 (zQm)
  *  over the canonical ordered (node_id, public_key) pairs. Both sides compute
  *  it from the registry (statement-bound keys), so the statement binds the
  *  set identically everywhere. */

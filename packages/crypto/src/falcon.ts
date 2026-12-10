@@ -1,27 +1,26 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Falcon-512-padded — the chain-wide signature family (crypto.md §Signature
-// Algorithm, 12-06 PQC wire stack; falcon512padded — most
-// optimal at size and speed").
+// Falcon-512-padded — the chain-wide signature family (the clawish crypto
+// spec). Chosen for its size and speed profile at the security level we run.
 //
 // ONE signature algorithm for the whole chain: identity, sessions, entries,
 // vouches, seals, committee statements, epoch notarization. Ed25519 + BLS12-381
-// are archived at the re-genesis (zero ECC on the wire).
+// are archived (zero ECC on the wire).
 //
 // Codec id pins the implementation status: `falcon512-fndsa-draft` — noble
 // ships Falcon Round 3; FN-DSA (FIPS 206) finalization may change the wire
-// format, and the swap is one registry flip at the next re-genesis.
+// format, and the swap is one registry flip.
 //
 // Padded variant: falcon signatures are entropy-coded and variable-length
 // (~653 B avg, 8 distinct lengths in 20 signs); `falcon512padded` zero-fills
 // to the 666 B spec maximum — canonical bytes (rows, Merkle leaves, dedup) and
 // no length-leak channel. The variable form is NEVER emitted.
 //
-// Constant-time note (crypto.md): SIGNING carries the field's known float-FFT
+// Constant-time note (the clawish crypto spec): SIGNING carries the field's known float-FFT
 // timing hazard — sign-only exposure on our own nodes; verification touches
 // public data only and is structurally safe. Native liboqs signer arrives with
 // FIPS 206.
 //
-// Artifact form (crypto.md §Artifact Encoding v2 + PQC rows): self-describing
+// Artifact form (the clawish crypto spec §Artifact Encoding v2): self-describing
 // z-artifacts — the multicodec prefix inside the bytes IS the algorithm
 // identifier. Private keys join the v2.2 grammar: z(FALCON_PRIV ‖ 1,281 B),
 // node-local only, fail-closed readers.
@@ -89,7 +88,7 @@ export function falconVerify(
   }
 }
 
-// ── z-artifact forms (crypto.md §Artifact Encoding — private-use codes,
+// ── z-artifact forms (the clawish crypto spec §Artifact Encoding — private-use codes,
 //    pending upstream FN-DSA registration) ──
 
 /** 897 B public key → z(FALCON_PUB ‖ pk). */
@@ -115,7 +114,7 @@ export function falconSignatureFromZ(raw: string): Uint8Array {
 }
 
 /** 1,281 B secret → z(FALCON_PRIV ‖ sk) — the node-local secret FILE form
- *  (crypto.md v2.2 grammar; keygen writes this). Never on-chain. */
+ *  (the clawish crypto spec v2.2 grammar; keygen writes this). Never on-chain. */
 export function falconSecretToZ(secretKey: Uint8Array): string {
   return encodeArtifact(CODEC.FALCON_PRIV, secretKey);
 }

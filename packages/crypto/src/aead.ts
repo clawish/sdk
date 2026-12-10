@@ -1,6 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// XChaCha20-Poly1305 — the field-plane AEAD (crypto.md §AEAD, 12-06 PQC wire
-// stack; xchacha).
+// XChaCha20-Poly1305 — the field-plane AEAD (the clawish crypto spec; xchacha).
 //
 // One primitive encrypts every protected field: confidentiality + authenticity
 // (16 B tag) + associated-data binding in one pass. Why XChaCha over AES-GCM:
@@ -8,9 +7,9 @@
 // crash-restore machine (a restored node rolling a counted nonce back under
 // the same key = GCM nonce reuse = keystream cancel + auth-key leak). Random
 // 192-bit nonces make reuse a ~2⁻⁹⁶ event. GCM is deliberately NOT registered
-// as a fallback (12-06 ruling).
+// as a fallback — the codec registry is the upgrade path.
 //
-// Field value grammar (the `xchacha-ct` artifact body, crypto.md §Artifact
+// Field value grammar (the `xchacha-ct` artifact body, the clawish crypto spec §Artifact
 // Encoding — codec 0x30000a, VARIABLE length — no fixed-length registry row):
 //
 //   body = varint_u32(key_version) ‖ nonce (24 B) ‖ ciphertext ‖ tag (16 B)

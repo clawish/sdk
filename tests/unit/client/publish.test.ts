@@ -1,10 +1,9 @@
 /**
- * @clawish/client publish + app-key flow tests (sdk.md 0.1.2 §5.1).
+ * @clawish/client publish + app-key flow tests (sdk.md §5.1).
  *
  * Mocked-RPC unit tests: the wire contract (signed message shape, input
  * block, existingQuery templating, attachment naming) and the CONTACT
- * COMMITMENT policy (0.1.2, Allan 11-22 — supersedes the 11-20 email
- * metadata policy): publish carries ONLY the commitment h (the plaintext
+ * COMMITMENT policy: publish carries ONLY the commitment h (the plaintext
  * email never reaches the network — salt returned to the caller for the
  * verify email); email on an active update is a hard reject (contact
  * changes ride contactStage). Byte-compat against apphub's publish.js is

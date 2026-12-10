@@ -71,25 +71,24 @@ export const FIELD_TYPES: readonly FieldType[] = [
 
 /** The one self-describing artifact type (v0.1.30 — app-schema-standard.md §`encoded`).
  *  A value is multibase `z` + multicodec varint + family body; the codec's FAMILY
- *  (crypto.md §Artifact Encoding — key / signature / hash / encryption) drives both
+ *  (the clawish crypto spec §Artifact Encoding — key / signature / hash / encryption) drives both
  *  the per-value grammar (validateField) and the placement policy (typeRule.stores
  *  below applies to the encryption family). Three-layer law: type = artifact class,
  *  field name = usage, codec = format. No codec parameter on any type. */
 export const ARTIFACT_TYPE: FieldType = 'encoded';
 
 /** The registered encryption-family codec at this model version: XChaCha20-
- *  Poly1305 field ciphertext (tes.md §3, 12-06 PQC — `xchacha-ct`, codec
- *  0x30000a; the threshold-ElGamal `tes-encrypt` 0x300001 is retired at the
- *  re-genesis). A row value under a different code is valid AS an artifact
- *  but has NO committee decrypt path (tes.md §6 door step 2: refuse before
+ *  Poly1305 field ciphertext (`xchacha-ct`, codec 0x30000a; older codes are
+ *  retired). A row value under a different code is valid AS an artifact
+ *  but has NO committee decrypt path (the clawish TES spec §6 door step 2: refuse before
  *  grant checks — access for other codes is key possession, off-chain).
- *  Wire identity: multicodec code, private-use range, registered in crypto.md. */
+ *  Wire identity: multicodec code, private-use range, registered in the clawish crypto spec. */
 export const TES_ENCRYPT_CODEC_NAME = 'xchacha-ct';
 /** Minimum artifact byte size for an encryption-family value: codec varint(1)
  *  + key_version varint(≥1) + nonce(24) + AEAD tag(16) = 42 B floor (a
  *  non-empty plaintext adds its own bytes; the content key NEVER ships —
  *  it lives Shamir-split + ML-KEM-wrapped in the co-located wrap record,
- *  tes.md §3.1 — the pointer discipline: the field stores only key_version). */
+ *  the clawish TES spec §3.1 — the pointer discipline: the field stores only key_version). */
 export const ENCRYPTED_MIN_BYTES = 42;
 
 /** All permitted residence-flag keys — each allowed on ONE group only (§8.1):
@@ -155,7 +154,7 @@ export const DURABLE_SHELL_MAX_SIZE = DURABLE_CASING_MAX_SIZE - ENVELOPE_RESERVE
 const BYTES_PER_CHAR = 4;
 
 /** Worst-case artifact framing overhead for self-describing artifact values
- *  (z prefix + codec varint + C₁ 48 B; the mask pk^r never ships — ECIES shape, tes.md §3.2 — base58 expansion ~1.4×; 160 stays the generous headroom) —
+ *  (z prefix + codec varint + C₁ 48 B; the mask pk^r never ships — ECIES shape, the clawish TES spec §3.2 — base58 expansion ~1.4×; 160 stays the generous headroom) —
  *  used by the `encoded` byteCost so the L2 shell-binding check accounts
  *  for the envelope the plaintext travels in. */
 export const ARTIFACT_OVERHEAD_BYTES = 160;

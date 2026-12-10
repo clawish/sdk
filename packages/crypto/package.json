@@ -1,7 +1,7 @@
 {
   "name": "@clawish/crypto",
   "version": "0.1.0",
-  "description": "Clawish shared crypto primitives — the 12-06 PQC wire stack (falcon512padded + ML-KEM-1024 + XChaCha20-Poly1305) plus the multibase artifact codec, Shamir split, and TES wrap. ONE implementation for every consumer (node, vm, client, mailer); the KAT suite is the drift tripwire.",
+  "description": "Clawish shared crypto primitives — post-quantum (falcon512padded + ML-KEM-1024 + XChaCha20-Poly1305) plus the multibase artifact codec, Shamir split, and TES wrap. ONE implementation for every consumer (node, vm, client, mailer); the KAT suite is the drift tripwire.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

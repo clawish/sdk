@@ -1,5 +1,5 @@
 /**
- * @clawish/crypto — the ONE implementation of the 12-06 PQC wire stack for
+ * @clawish/crypto — the ONE implementation of clawish's post-quantum primitive stack for
  * every clawish consumer (node, vm, client, mailer). One implementation rule:
  * consumers import this package rather than carrying their own copies of the
  * primitives; the KAT suite below is the drift tripwire.

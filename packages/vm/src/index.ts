@@ -123,7 +123,7 @@ export {
   sortUlids,
 } from './ulid.js';
 
-// Multibase/multicodec artifacts (crypto.md §Artifact Encoding v2)
+// Multibase/multicodec artifacts (the clawish crypto spec §Artifact Encoding v2)
 export {
   CODEC,
   ARTIFACT_LENGTHS,

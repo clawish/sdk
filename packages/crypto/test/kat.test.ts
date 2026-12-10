@@ -1,15 +1,10 @@
 /**
- * C8 KATs — Known Answer Tests for the 12-06 PQC primitives.
+ * Known Answer Tests (KATs) for the post-quantum primitives.
  *
- * PURPOSE: the version-drift layer. These vectors were generated 2026-12-08
- * against @noble/post-quantum 0.7.1 + @noble/ciphers 2.5.0 on the dev VPS.
- * Re-derived 12-09 for the ciphers/hashes 2.4.0 → 2.5.0 bump — every pinned
- * vector came back byte-identical (chacha ct included), so the pins below are
- * unchanged; only this header moved.
- *
- * 12-09: this file moved INTO @clawish/crypto (packages/crypto/test/) — the
- * package is the ONE implementation now (one implementation), so
- * this suite is the CANONICAL conformance gate. It runs from the package
+ * PURPOSE: the version-drift layer. Fixed seeds → pinned output bytes; any
+ * dependency or code change must re-derive every vector below byte-identically
+ * or the suite fails. This suite is the CANONICAL conformance gate for the
+ * package — it runs from the package
  * itself AND is re-run from the node suite via the re-export shims, so any
  * bump that changes a pinned hash fails loud in both consumers. The mailer
  * joins the same gate when it adopts the package (npm publish pending).
@@ -65,7 +60,7 @@ function noblePqVersion(): string {
   }
 }
 
-// ── the vectors (generated 12-08, see the header) ──
+// ── the vectors ──
 
 const FALCON_SEED = new Uint8Array(48).fill(0x11);
 const FALCON_PK_SHA256 = '05ce62e8b2ae0248f604754dc6cb1a97709c70eca8adafd82604220c05b8454e';

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// multibase / multicodec — Artifact Encoding v2 (crypto.md §Artifact Encoding)
+// multibase / multicodec — Artifact Encoding v2 (the clawish crypto spec §Artifact Encoding)
 //
 // One encoding rule for every cryptographic artifact (09-23: unified encoding): **multicodec code prefix (varint) + raw bytes,
 // serialized as multibase `z` (base58btc)**.
@@ -21,25 +21,25 @@ export const CODEC = {
   /** Ed25519 public key (32 B). */
   ED25519_PUB: 0xed,
   /** Ed25519 private key (32 B seed) — multiformats registry 0x1300 (draft).
- *  Node-local secret FILE form (crypto.md v2.2): operator key files + env
+ *  Node-local secret FILE form (the clawish crypto spec v2.2): operator key files + env
  *  carry the same self-describing artifact grammar as public keys. */
   ED25519_PRIV: 0x1300,
   /** BLS12-381 G1 public key (48 B compressed) — the quorum key (node.md F3;
  *  IETF-default orientation, blst 2.x native: keys G1, signatures G2). */
   BLS12_381_G1_PUB: 0xea,
   /** BLS12-381 G1 private key (32 B scalar) — multiformats registry 0x1309
- *  (draft). Node-local secret FILE form (crypto.md v2.2) — quorum + TES
+ *  (draft). Node-local secret FILE form (the clawish crypto spec v2.2) — quorum + TES
  *  scalars. Never on-chain, never exchanged. */
   BLS12_381_G1_PRIV: 0x1309,
   /** SHA-256 — multihash codec (envelope: 0x12 0x20 digest32). */
   SHA2_256: 0x12,
   /** TES ciphertext artifact (app-schema-standard v0.1.30 — `encoded` fields;
-   *  crypto.md §Artifact Encoding registers the name `tes-encrypt`): threshold
+   *  the clawish crypto spec §Artifact Encoding registers the name `tes-encrypt`): threshold
    *  ElGamal pair, body = C₁ (48 B) ‖ C₂ (48 B) ‖ AEAD payload. Number from the
    *  multicodec PRIVATE-USE range — pending upstream registration pre-mainnet. */
   TES_ENCRYPT: 0x300001,
   /** Ed25519 signature as a self-describing ARTIFACT (schema fields, interchange —
-   *  crypto.md v2.1). Upstream multicodec has no plain signature codes (varsig /
+   *  the clawish crypto spec v2.1). Upstream multicodec has no plain signature codes (varsig /
    *  multisig wrappers only), so artifact sig codes live in the private-use range.
    *  Protocol-flight signatures stay RAW, typed by their verification key. */
   ED25519_SIG: 0x300002,
@@ -47,9 +47,9 @@ export const CODEC = {
    *  Today's only wire consumer: the harbor admission `pop` column. */
   BLS12_381_G2_SIG: 0x300003,
 
-  // ── PQC wire stack (12-06 re-genesis bundle; crypto.md §Artifact Encoding) ──
+  // ── post-quantum artifact codecs ──
   // falcon512padded = the chain-wide signature family (Ed25519 + BLS12-381 are
-  // archived at re-genesis); ML-KEM-1024 = the TES wrap KEM; xchacha-ct = the
+  // archived); ML-KEM-1024 = the TES wrap KEM; xchacha-ct = the
   // encrypted-field value. All private-use, pending upstream FN-DSA codes.
   /** Falcon-512 public key (897 B) — the identity + quorum key family. */
   FALCON_PUB: 0x300004,
@@ -65,9 +65,9 @@ export const CODEC = {
   ML_KEM_PRIV: 0x300008,
   /** ML-KEM-1024 ciphertext as an artifact (1,568 B) — one wrap share. */
   ML_KEM_CT: 0x300009,
-  /** Encrypted-field value (crypto.md §AEAD): body = key_version (u32 varint)
+  /** Encrypted-field value (the clawish crypto spec §AEAD): body = key_version (u32 varint)
    *  ‖ nonce (24 B) ‖ ciphertext ‖ tag (16 B); AD bound at encrypt time.
-   *  Supersedes TES_ENCRYPT (0x300001) at the re-genesis — both parse until C4. */
+   *  Supersedes TES_ENCRYPT (0x300001) — both codes parse during the transition window. */
   XCHACHA_CT: 0x30000a,
 } as const;
 
@@ -92,11 +92,11 @@ export const ARTIFACT_LENGTHS: Readonly<Record<number, number>> = {
 // grammar in the schema validator checks the length varint itself.
 
 /** Artifact families (app-schema-standard v0.1.30 — the `encoded` dispatch axis;
- *  crypto.md §Artifact Encoding family column). Family = the codec's body GRAMMAR
+ *  the clawish crypto spec §Artifact Encoding family column). Family = the codec's body GRAMMAR
  *  and, at the schema layer, its PLACEMENT POLICY: encryption-family fields are
  *  ledger/durable only (the committee must be able to serve a decrypt); hash /
  *  key / signature families are unrestricted. A new codec = one entry here + a
- *  crypto.md registry row — zero schema change, zero grammar event. */
+ *  the clawish crypto spec registry row — zero schema change, zero grammar event. */
 export type ArtifactFamily = 'hash' | 'key' | 'signature' | 'encryption';
 export const CODEC_FAMILIES: Readonly<Record<number, ArtifactFamily>> = {
   [CODEC.SHA2_256]: 'hash',
@@ -205,7 +205,7 @@ export function mbEncode(bytes: Uint8Array): string {
   return MULTIBASE_PREFIX + base58Encode(bytes);
 }
 
-/** Private-key material from the node-local secret form (crypto.md v2.2):
+/** Private-key material from the node-local secret form (the clawish crypto spec v2.2):
  *  the canonical z(varint(codec) ‖ 32 B) artifact — the form keygen writes.
  *  Returns the RAW 32-byte seed (ed25519) / scalar (bls12_381). Private keys
  *  never exchange on the wire — this parser is for credentials files and env

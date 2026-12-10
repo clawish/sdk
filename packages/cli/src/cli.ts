@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * `clawish` — the developer CLI (@clawish/cli 0.1.0, sdk.md 0.1.1 §6).
+ * `clawish` — the developer CLI (@clawish/cli 0.1.0, sdk.md §6).
  *
  * THIN WRAPPER RULE: arg parsing → @clawish/client library calls, prompts,
  * output, exit codes — nothing else. The package boundary enforces it: this
@@ -58,7 +58,7 @@ function nodeUrl(cmd: Command): string {
  *  ed25519-priv) artifact — material shape matched FIRST so a real key can
  *  never be mistaken for a path) or a path to a file holding it (read +
  *  trimmed; `~` expands; relative paths resolve against cwd). `$(cat file)`
- *  keeps working — this is sugar on top. */
+ *  keeps working — this is a convenience layer on top. */
 function resolveKeyMaterial(raw: string): string {
   const key = raw.trim();
   if (!key) return '';
@@ -118,7 +118,7 @@ function die(e: unknown): never {
 
 program
   .name('clawish')
-  .description('Clawish developer CLI — publish, app keys, keys, verified runs, local verification (sdk.md 0.1.1)')
+  .description('Clawish developer CLI — publish, app keys, keys, verified runs, local verification (sdk.md)')
   .version('0.1.0')
   .option('--node <url>', 'node endpoint (or CLAWISH_NODE_URL)')
   .option('--key <secret>', 'private key — z(0x1300 ed25519-priv) artifact — or a PATH to a file holding it (auto-detected; or CLAWISH_CLIENT_KEY)');
@@ -252,7 +252,7 @@ program
     );
   });
 
-// ── publish (sdk.md 0.1.2 §5.1) ──
+// ── publish (sdk.md §5.1) ──
 
 function printVerifyInstructions(res: { contact?: { verifyBody: string } }, appId: string): void {
   if (!res.contact) return;
@@ -322,7 +322,7 @@ program
 
 const appCmd = program.command('app').description('app management (keys, contact staging; publish lives at the top level)');
 
-// ── app contact (sdk.md 0.1.2 §5.1 — the ownership guard) ──
+// ── app contact (sdk.md §5.1 — the ownership guard) ──
 appCmd
   .command('contact')
   .description('stage a NEW contact email for an existing app (0.1.2 ownership guard: an ACTIVE key stages, only the mailer verdict promotes — the owner key can never swap the contact directly)')

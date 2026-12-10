@@ -1,23 +1,23 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// ML-KEM-1024 — the TES wrap KEM (crypto.md §KEM, 12-06 PQC wire stack;
-// 1024 chosen for margin).
+// ML-KEM-1024 — the TES wrap KEM (the clawish crypto spec; 1024 chosen for
+// margin).
 //
 // Role: key DISTRIBUTION only. The TES ceremony Shamir-splits a field's
 // content key and ML-KEM-wraps each share to ONE member's `tes_kem` public
 // key; decryption = t members decapsulate their shares and Lagrange-reconstruct
-// in memory (session-scoped — the recorded B1 trade-off). Field encryption is
+// in memory, session-scoped). Field encryption is
 // the AEAD (crypto/aead.ts); this module never touches plaintexts.
 //
-// Level choice rationale (crypto.md): encrypted fields are ciphertext-at-rest
+// Level choice rationale (the clawish crypto spec): encrypted fields are ciphertext-at-rest
 // FOREVER — the KEM level matches the DATA's lifetime (harvest-now-decrypt-
 // later class), hence L5. Cost at k=3: 3 × 1,568 B ≈ 4.7 KB per wrap record.
 //
 // FIPS 203 final ✓ (@noble/post-quantum 0.7.1, pure JS). HQC (code-based, the
 // NIST 2025 backup pick) is the registry's designated KEM fallback family —
-// NOT written in (12-06 ruling: the codec registry IS the upgrade path).
+// NOT written in (the codec registry IS the upgrade path).
 //
 // Artifact form: z(ML_KEM_PUB ‖ 1,568 B) / z(ML_KEM_PRIV ‖ 3,168 B) /
-// z(ML_KEM_CT ‖ 1,568 B) — private-use codes, crypto.md §Artifact Encoding.
+// z(ML_KEM_CT ‖ 1,568 B) — private-use codes, the clawish crypto spec §Artifact Encoding.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { ml_kem1024 } from "@noble/post-quantum/ml-kem.js";
@@ -84,7 +84,7 @@ export function mlkemDecapsulate(
   return ml_kem1024.decapsulate(cipherText, secretKey);
 }
 
-// ── z-artifact forms (crypto.md §Artifact Encoding — private-use codes) ──
+// ── z-artifact forms (the clawish crypto spec §Artifact Encoding — private-use codes) ──
 
 /** 1,568 B public key → z(ML_KEM_PUB ‖ pk). */
 export function mlkemPublicKeyToZ(publicKey: Uint8Array): string {

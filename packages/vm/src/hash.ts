@@ -31,7 +31,7 @@ export function sha256Digest(...parts: (string | Buffer | null | undefined)[]): 
   return new Uint8Array(hash.digest());
 }
 
-/** SHA-256 MULTIHASH (crypto.md §Artifact Encoding v2):
+/** SHA-256 MULTIHASH (the clawish crypto spec §Artifact Encoding v2):
  *  z(base58btc(0x12 ‖ 0x20 ‖ digest)) — the zQm… form. The one hash form
  *  stored or exchanged anywhere (contact_hash, entry.hash, key hashes). */
 export function sha256(...parts: (string | Buffer | null | undefined)[]): string {
@@ -39,8 +39,8 @@ export function sha256(...parts: (string | Buffer | null | undefined)[]): string
 }
 
 /**
- * SYNCHRONOUS falcon verify over the artifact form (12-06 PQC — the identity
- * family is falcon512padded chain-wide; the Ed25519 SPKI form is archived).
+ * SYNCHRONOUS falcon verify over the artifact form (the identity family is
+ * falcon512padded chain-wide).
  * noble's falcon verify is pure-JS SYNCHRONOUS — the asyncify discipline
  * holds unchanged (the cell never suspends inside the WASM module).
  * (Full doc: the asyncify note above + utils/crypto.ts verifySync.)

@@ -168,7 +168,7 @@ export interface VmAction {
  * The weighted host-call schedule (hostCallsUsed, fka apiUsed) was REMOVED
  * pre-mainnet (one out-run call = one action, count-capped by
  * maxOutrunActions; fake cost metering retired — the creditability system owns
- * real pricing). VM_VERSION stays 1; testnet re-genesis applies.
+ * real pricing). VM_VERSION stays 1.
  */
 export interface EngineWorkload {
   ticks: number;

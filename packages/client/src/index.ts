@@ -1,7 +1,7 @@
 /**
- * @clawish/client — the public API (sdk.md 0.1.1).
+ * @clawish/client — the public API (sdk.md).
  *
- * Library is the contract; the `clawish` CLI (@clawish/cli) is sugar over
+ * The library defines behavior; the `clawish` CLI (@clawish/cli) is a convenience wrapper over
  * exactly these functions. Every wire format mirrors the node (keys.ts
  * byte-compat rule). Publish + app-key flows are library functions too (§5.1)
  * — CI/publish bots import them directly, no CLI required.
@@ -89,7 +89,7 @@ export interface ClientOptions {
   nodeUrl: string;
   /** Optional default caller identity (namespace:id) for run requests. */
   caller?: { namespace: string; id: string };
-  /** Optional default private key — z(0x1300 falcon-priv ‖ 1,281 B) (crypto.md v2.2) — for signing. */
+  /** Optional default private key — z(0x1300 falcon-priv ‖ 1,281 B) (the clawish crypto spec v2.2) — for signing. */
   privateKey?: string;
   timeoutMs?: number;
 }
