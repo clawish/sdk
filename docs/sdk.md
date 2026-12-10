@@ -2,10 +2,9 @@
 
 | | |
 |---|---|
-| **Version:** | 0.1.0 |
 | **Updated:** | December 10, 2026 |
 
-Package versions are independent of this spec's version (§2.1). With every release, the body of this document is kept fresh — current and free of superseded material; the history log below records revisions.
+This spec is a living document — no version number of its own; readers always get the latest from this repository, and the history log below records what changed and when. Package versions are independent (§2.1); with every release, the body of this document is kept fresh — current and free of superseded material.
 
 ## 1. What the SDK Is
 
@@ -140,6 +139,6 @@ clawish app key add|revoke|list         # app key rotation
 
 ## 8. History
 
-| Version | Date | Summary |
-|---------|------|---------|
-| 0.1.0 | December 10, 2026 | First release of the spec in this repository — versioned with the four packages it governs (`docs/sdk.md`), rewritten in plain language as self-contained documentation. Older revision records live in the git history of this file |
+| Date | Summary |
+|------|---------|
+| December 10, 2026 | First release of the spec in this repository — versioned with the four packages it governs (`docs/sdk.md`), rewritten in plain language as self-contained documentation. Older revision records live in the git history of this file |
